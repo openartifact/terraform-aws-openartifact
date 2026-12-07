@@ -258,8 +258,8 @@ run "default_tag_matches_the_documented_release" {
   command = apply
 
   assert {
-    condition     = jsondecode(module.web.container_definitions)[0].image == "ghcr.io/openartifact/openartifact:0.19.2"
-    error_message = "The default image must be ghcr.io/openartifact/openartifact:0.19.2."
+    condition     = jsondecode(module.web.container_definitions)[0].image == "ghcr.io/openartifact/openartifact:0.27.0"
+    error_message = "The default image must be ghcr.io/openartifact/openartifact:0.27.0."
   }
 }
 

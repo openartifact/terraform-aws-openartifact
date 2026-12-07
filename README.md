@@ -55,7 +55,7 @@ Registry source: `openartifact/openartifact/aws`. Pin a version; submodules are 
 ```hcl
 module "openartifact" {
   source  = "openartifact/openartifact/aws"
-  version = "~> 0.1"
+  version = "~> 0.4"
 
   name = "openartifact"
 
@@ -112,7 +112,7 @@ Requirements: Terraform or OpenTofu `>= 1.11` (write-only attributes and ephemer
 ```hcl
 module "openartifact" {
   source  = "openartifact/openartifact/aws"
-  version = "~> 0.2"
+  version = "~> 0.4"
   # ...
 
   capacity_type    = "EC2"
@@ -195,6 +195,10 @@ The backups written to the volume protect against task and instance loss, not ag
 2. Bump `version = "~> 0.x"` (or the git ref) and run `terraform init -upgrade`.
 3. Review `terraform plan` before applying; the module avoids replacing the database, bucket and KMS keys.
 4. To upgrade OpenArtifact itself, change `image_tag` (or pin `image_digest`, which wins over the tag). ECS performs a rolling deployment with a circuit breaker that rolls back on failure. Database migrations run when the new version starts; read the OpenArtifact release notes first.
+
+### Docker registry token endpoint
+
+From OpenArtifact 0.27.0 the Docker registry API answers `401` on `/v2/` with `Bearer realm="<public origin>/v2/token",service="openartifact"`, and `GET /v2/token` issues the short-lived tokens (anonymous for public pulls, or from an access or deploy token used as the Basic password). The ALB listener forwards every path to the web service, including `/v2/token`, so no extra rule is needed. Set `base_url` to the public URL so the realm is the public origin and not the ALB DNS name; without it the server derives the origin from the request and trusts `X-Forwarded-*` only from `trusted_proxy_cidrs`.
 
 ### Rotating secrets
 
@@ -330,7 +334,7 @@ MPL-2.0, see [LICENSE](LICENSE). Vendored agent skills keep their upstream licen
 | <a name="input_health_check_grace_period_seconds"></a> [health\_check\_grace\_period\_seconds](#input\_health\_check\_grace\_period\_seconds) | Seconds ECS ignores failing load balancer health checks after a web task starts, to cover database connection and migrations on startup. | `number` | `60` | no |
 | <a name="input_image_digest"></a> [image\_digest](#input\_image\_digest) | Image digest (sha256:<64 hex characters>) to deploy. When set it wins over image\_tag and the image becomes <image\_repository>@<digest>, which pins the exact image. | `string` | `null` | no |
 | <a name="input_image_repository"></a> [image\_repository](#input\_image\_repository) | Container image repository (without tag or digest). The default image is public and multi-arch (amd64 and arm64). | `string` | `"ghcr.io/openartifact/openartifact"` | no |
-| <a name="input_image_tag"></a> [image\_tag](#input\_image\_tag) | Image tag to deploy. Ignored when image\_digest is set. Prefer pinning image\_digest in production: tags are mutable. | `string` | `"0.19.2"` | no |
+| <a name="input_image_tag"></a> [image\_tag](#input\_image\_tag) | Image tag to deploy. Ignored when image\_digest is set. Prefer pinning image\_digest in production: tags are mutable. | `string` | `"0.27.0"` | no |
 | <a name="input_internal"></a> [internal](#input\_internal) | Create an internal ALB in private\_subnet\_ids instead of an internet-facing one in public\_subnet\_ids. Use it when clients reach OpenArtifact over VPN, Direct Connect, peering or a transit gateway. | `bool` | `false` | no |
 | <a name="input_log_kms_key_arn"></a> [log\_kms\_key\_arn](#input\_log\_kms\_key\_arn) | ARN of a customer-managed KMS key that encrypts the CloudWatch log groups, or null for the default CloudWatch Logs encryption. Its key policy must allow the logs.<region>.amazonaws.com service principal. | `string` | `null` | no |
 | <a name="input_log_retention_days"></a> [log\_retention\_days](#input\_log\_retention\_days) | Retention in days of the CloudWatch log groups of the services. Must be a value CloudWatch Logs accepts; never-expire (0) is deliberately not allowed. | `number` | `90` | no |

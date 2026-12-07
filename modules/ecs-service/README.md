@@ -29,7 +29,7 @@ module "openartifact_web" {
   vpc_id       = var.vpc_id
   subnet_ids   = var.private_subnet_ids
 
-  image         = "ghcr.io/openartifact/openartifact:0.19.2" # or "...@sha256:<digest>"
+  image         = "ghcr.io/openartifact/openartifact:0.27.0" # or "...@sha256:<digest>"
   role          = "web"
   desired_count = 2
   cpu           = 1024
@@ -195,7 +195,7 @@ Notes: the event also fires when `AWSCURRENT` moves for any other reason (for ex
 | <a name="input_execution_kms_key_arns"></a> [execution\_kms\_key\_arns](#input\_execution\_kms\_key\_arns) | ARNs of the customer-managed KMS keys that encrypt the secrets in execution\_secret\_arns; the execution role is granted kms:Decrypt on them. Leave empty when the secrets use the aws/secretsmanager key. | `list(string)` | `[]` | no |
 | <a name="input_execution_secret_arns"></a> [execution\_secret\_arns](#input\_execution\_secret\_arns) | ARNs of the Secrets Manager secrets the task execution role may read with secretsmanager:GetSecretValue (the secrets referenced in the secrets variable, without the json key suffix). When empty, no secret access is granted. | `list(string)` | `[]` | no |
 | <a name="input_health_check_grace_period_seconds"></a> [health\_check\_grace\_period\_seconds](#input\_health\_check\_grace\_period\_seconds) | Seconds ECS ignores failing load balancer health checks after a task starts. Applied only when target\_group\_arn is set. | `number` | `60` | no |
-| <a name="input_image"></a> [image](#input\_image) | Full container image reference including the tag or digest, for example ghcr.io/openartifact/openartifact:0.19.2 or ghcr.io/openartifact/openartifact@sha256:<64 hex>. A digest is passed through unchanged. The image must be multi-arch or match cpu\_architecture. | `string` | n/a | yes |
+| <a name="input_image"></a> [image](#input\_image) | Full container image reference including the tag or digest, for example ghcr.io/openartifact/openartifact:0.27.0 or ghcr.io/openartifact/openartifact@sha256:<64 hex>. A digest is passed through unchanged. The image must be multi-arch or match cpu\_architecture. | `string` | n/a | yes |
 | <a name="input_ingress_security_group_ids"></a> [ingress\_security\_group\_ids](#input\_ingress\_security\_group\_ids) | IDs of the security groups allowed to reach container\_port on the tasks (normally the ALB security group). One ingress rule is created per entry. | `list(string)` | `[]` | no |
 | <a name="input_log_kms_key_arn"></a> [log\_kms\_key\_arn](#input\_log\_kms\_key\_arn) | ARN of a customer-managed KMS key to encrypt the CloudWatch log groups, or null for the default CloudWatch Logs encryption. The key policy must allow the logs.<region>.amazonaws.com service principal (kms:Encrypt*, kms:Decrypt*, kms:ReEncrypt*, kms:GenerateDataKey*, kms:Describe*) with the encryption context aws:logs:arn matching the log group ARNs, otherwise log group creation fails. | `string` | `null` | no |
 | <a name="input_log_retention_days"></a> [log\_retention\_days](#input\_log\_retention\_days) | Retention of the CloudWatch log group /ecs/<name> (and of the redeploy state machine log group) in days. Must be a value CloudWatch Logs accepts; never-expire (0) is deliberately not allowed. | `number` | `90` | no |

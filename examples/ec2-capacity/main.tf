@@ -10,7 +10,7 @@
 # the module call, apply, then destroy.
 
 module "network" {
-  # Registry: source = "openartifact/openartifact/aws//modules/network" with version = "~> 0.2"
+  # Registry: source = "openartifact/openartifact/aws//modules/network" with version = "~> 0.4"
   source = "../../modules/network"
 
   name = var.name
@@ -24,7 +24,7 @@ module "network" {
 }
 
 module "openartifact" {
-  # Registry: source = "openartifact/openartifact/aws" with version = "~> 0.2"
+  # Registry: source = "openartifact/openartifact/aws" with version = "~> 0.4"
   source = "../.."
 
   name = var.name
