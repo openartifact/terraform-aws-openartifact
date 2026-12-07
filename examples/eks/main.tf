@@ -11,7 +11,7 @@
 # db_deletion_protection and ingress.deletion_protection to false, apply, then destroy.
 
 module "openartifact" {
-  # Registry: source = "openartifact/openartifact/aws//modules/eks" with version = "~> 0.1"
+  # Registry: source = "openartifact/openartifact/aws//modules/eks" with version = "~> 0.4"
   source = "../../modules/eks"
 
   name         = var.name

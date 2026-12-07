@@ -104,8 +104,8 @@ run "defaults" {
   }
 
   assert {
-    condition     = helm_release.openartifact.chart == "openartifact" && helm_release.openartifact.repository == "oci://ghcr.io/openartifact/charts" && helm_release.openartifact.version == "0.16.2"
-    error_message = "The release must install the pinned official OCI chart 0.16.2."
+    condition     = helm_release.openartifact.chart == "openartifact" && helm_release.openartifact.repository == "oci://ghcr.io/openartifact/charts" && helm_release.openartifact.version == "0.24.0"
+    error_message = "The release must install the pinned official OCI chart 0.24.0."
   }
 
   assert {

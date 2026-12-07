@@ -10,6 +10,15 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-07
+
+### Changed
+
+- The default `image_tag` is now `0.27.0` (was `0.19.2`). Existing deployments that do not set `image_tag` or `image_digest` roll to OpenArtifact 0.27.0 on the next apply; database migrations run when the new version starts, so read the OpenArtifact release notes and take a backup first. Pin `image_tag` or `image_digest` to stay on the current version.
+- OpenArtifact 0.27.0 serves a Docker registry token endpoint: `/v2/` answers `401` with `Bearer realm="<public origin>/v2/token"` and `GET /v2/token` issues the tokens. The ALB already forwards all paths. Set `base_url` to the public URL so the realm is the public origin (documented in the README).
+- `modules/eks`: the default `chart_version` is now `0.24.0` (was `0.16.2`), which ships OpenArtifact 0.27.0 (was 0.19.2). Take a database backup before upgrading; pin `chart_version` to stay on the old chart.
+- The README and example version constraints are now `~> 0.4`.
+
 ## [0.3.0] - 2026-11-08
 
 ### Changed
@@ -42,7 +51,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Automatic redeploy of ECS services after an RDS managed master password rotation.
 - Examples, native plan-only tests (Terraform and OpenTofu), tflint, Trivy, Checkov, terraform-docs and REUSE checks in CI.
 
-[Unreleased]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/openartifact/terraform-aws-openartifact/commits/v0.1.0

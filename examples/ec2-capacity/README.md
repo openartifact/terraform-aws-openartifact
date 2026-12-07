@@ -31,7 +31,7 @@ The module call, as you would write it with the registry source:
 ```hcl
 module "openartifact" {
   source  = "openartifact/openartifact/aws"
-  version = "~> 0.2"
+  version = "~> 0.4"
 
   name = "openartifact"
 
