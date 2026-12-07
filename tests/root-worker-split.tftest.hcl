@@ -296,7 +296,7 @@ run "custom_repository" {
   }
 
   assert {
-    condition     = jsondecode(module.web.container_definitions)[0].image == "registry.example.com:5000/mirror/openartifact:0.19.2"
+    condition     = jsondecode(module.web.container_definitions)[0].image == "registry.example.com:5000/mirror/openartifact:0.27.0"
     error_message = "image_repository must replace the default registry and path."
   }
 }
