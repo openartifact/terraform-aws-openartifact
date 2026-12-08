@@ -55,7 +55,7 @@ variable "assign_public_ip" {
 }
 
 variable "image" {
-  description = "Full container image reference including the tag or digest, for example ghcr.io/openartifact/openartifact:0.27.0 or ghcr.io/openartifact/openartifact@sha256:<64 hex>. A digest is passed through unchanged. The image must be multi-arch or match cpu_architecture."
+  description = "Full container image reference including the tag or digest, for example ghcr.io/openartifact/openartifact:0.28.0 or ghcr.io/openartifact/openartifact@sha256:<64 hex>. A digest is passed through unchanged. The image must be multi-arch or match cpu_architecture."
   type        = string
 
   validation {

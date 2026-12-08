@@ -10,6 +10,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-08
+
+### Changed
+
+- The default `image_tag` is now `0.28.0` (was `0.27.0`). OpenArtifact 0.28.0 has no migrations and no changed defaults. Pin `image_tag` or `image_digest` to stay on the current version.
+- `modules/eks`: the default `chart_version` is now `0.25.0` (was `0.24.0`), which ships OpenArtifact 0.28.0.
+
 ## [0.4.0] - 2026-12-07
 
 ### Changed
@@ -51,7 +58,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Automatic redeploy of ECS services after an RDS managed master password rotation.
 - Examples, native plan-only tests (Terraform and OpenTofu), tflint, Trivy, Checkov, terraform-docs and REUSE checks in CI.
 
-[Unreleased]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/openartifact/terraform-aws-openartifact/compare/v0.1.0...v0.2.0

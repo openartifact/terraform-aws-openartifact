@@ -137,19 +137,19 @@ variable "chart_repository" {
 }
 
 variable "chart_version" {
-  description = "Version of the OpenArtifact Helm chart (semantic version, no leading v). Pinned on purpose: chart upgrades can change the default image and need a database backup first. 0.24.0 ships OpenArtifact 0.27.0."
+  description = "Version of the OpenArtifact Helm chart (semantic version, no leading v). Pinned on purpose: chart upgrades can change the default image and need a database backup first. 0.25.0 ships OpenArtifact 0.28.0."
   type        = string
-  default     = "0.24.0"
+  default     = "0.25.0"
   nullable    = false
 
   validation {
     condition     = can(regex("^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$", var.chart_version))
-    error_message = "chart_version must be a semantic version such as 0.24.0 (no leading v, no range)."
+    error_message = "chart_version must be a semantic version such as 0.25.0 (no leading v, no range)."
   }
 }
 
 variable "image_tag" {
-  description = "Container image tag. null uses the chart's appVersion (0.27.0 for chart 0.24.0). Ignored when image_digest is set."
+  description = "Container image tag. null uses the chart's appVersion (0.28.0 for chart 0.25.0). Ignored when image_digest is set."
   type        = string
   default     = null
 
