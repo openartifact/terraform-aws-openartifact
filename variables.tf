@@ -214,7 +214,7 @@ variable "image_repository" {
 variable "image_tag" {
   description = "Image tag to deploy. Ignored when image_digest is set. Prefer pinning image_digest in production: tags are mutable."
   type        = string
-  default     = "0.27.0"
+  default     = "0.28.0"
 
   validation {
     condition     = can(regex("^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$", var.image_tag))
